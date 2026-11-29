@@ -1,6 +1,6 @@
 {
   "dataset_name": "MedAssist National Prospect Database",
-  "version": "2026-11-28",
+  "version": "2026-11-29",
   "notes": "Research starter set. Records marked Verified signal use an official source that describes an existing QA/QI, documentation, or data reporting program. These are relevance signals, not proof of an active purchase or a problem. Baseline targets require qualification. Confirm current contacts and procurement status before outreach.",
   "leads": [
     {
@@ -6514,18 +6514,18 @@
       "notes": "AUTOMATED CANDIDATE, NOT VERIFIED. Category: EMS billing/documentation. Query: EMS ambulance (documentation OR \"medical necessity\" OR reimbursement OR billing) audit. Collected at 2026-11-28T10:23:44.737236+00:00. Publisher: EMS1. Source check: reachable. Reachability is not evidence that the headline's claim is accurate."
     }
   ],
-  "last_research_run_utc": "2026-11-28T18:55:35.531623+00:00",
+  "last_research_run_utc": "2026-11-29T00:35:45.800545+00:00",
   "last_research_added": 0,
   "last_research_errors": [],
-  "last_research_skipped_old": 49,
-  "last_research_skipped_irrelevant": 27,
+  "last_research_skipped_old": 48,
+  "last_research_skipped_irrelevant": 22,
   "cleanup_timestamp_utc": "2026-10-09T05:19:33.078Z",
   "cleanup_summary": {
     "records_reviewed": 180,
     "placeholder_evidence_replaced": 0,
     "method": "Replaced generic placeholder evidence with the existing record's specific signal/source or an explicit baseline-target research instruction. Queries and terms are agency/category specific. This does not independently verify every source claim."
   },
-  "last_contact_research_run_utc": "2026-11-28T18:55:41.066317+00:00",
+  "last_contact_research_run_utc": "2026-11-29T00:35:52.946665+00:00",
   "last_contact_research_checked": 0,
   "last_contact_research_with_results": 0,
   "last_contact_research_errors": [],
