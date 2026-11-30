@@ -1,30 +1,26 @@
 # BRINC Florida Fire Intelligence
 
-Florida fire-service prospecting dashboard and weekly public-web research pipeline.
+Live dashboard: https://shahanrealty-cyber.github.io/medassist-prospect-intelligence/
 
-## Live dashboard
-https://shahanrealty-cyber.github.io/medassist-prospect-intelligence/
-
-## Automated research engine
-- GitHub Actions workflow: `.github/workflows/florida-fire-research.yml`
+## Research engine
+- Workflow: `.github/workflows/florida-fire-research.yml`
 - Scanner: `research/scan_florida_fire.py`
+- 67-county registry: `data/florida-jurisdictions.json`
 - Published feed: `data/research-findings.json`
-- Schedule: Mondays at 13:00 UTC (08:00 Eastern during standard time; 09:00 during daylight time).
-- Manual run: repository **Actions** tab → **Florida Fire DFR Research** → **Run workflow**.
+- Schedule: weekly Monday, 13:00 UTC. Local clock time shifts with daylight saving.
+- Manual first run: GitHub repository → Actions → Florida Fire DFR Research → Run workflow.
 
-The scanner searches the public web for Florida fire-service DFR, drone and UAS discussions, budgets, grants and procurement references. It retains the result title, snippet, direct result URL, search query, scan timestamp and review classification. New feed records are committed to the repository and displayed in the dashboard automatically after GitHub Pages republishes.
+The scanner runs statewide queries plus four county-specific query patterns for each of Florida's 67 counties, targeting county fire rescue, municipal fire departments, fire districts, public meetings, budgets, grants and procurement. It retrieves linked PDF records and extracts text with pypdf, retaining source URLs, evidence excerpts, detected dates, vendor and funding mentions, and PDF page references.
 
-## Evidence and qualification rules
+## Qualification rules
 - Fire departments, fire-rescue departments, fire districts and fire-service agencies only.
 - Police-only and sheriff-only programs are excluded.
-- Joint police/fire programs qualify only when fire participation is explicit in the result.
-- An ordinary UAS/drone capability is not proof of DFR.
-- Search-result snippets are discovery leads, not primary-source verification. Open the linked record, capture the exact agenda item or document passage, meeting/publication date, funding and decision status before qualifying an opportunity.
-- DFR keyword matches are marked for urgent human review, not automatically declared operational or funded.
-- This search is not exhaustive coverage of every city, county, fire district or procurement portal. Portal-specific connectors and primary-document parsing remain future enhancements.
+- Joint initiatives are candidates only when fire participation is explicit.
+- Generic UAS capability is not proof of DFR.
+- DFR mentions are marked urgent for human review, not automatically labeled funded, purchased or operational.
 
-## Local account data
-The original account editor remains local-first and stores manual edits in browser localStorage. Use its JSON export/import for backups and transfer between browsers. The automated research feed is repository-backed and shared through GitHub Pages; it is separate from locally edited account records.
+## Coverage limitations
+This is broad county-by-county discovery, not a guarantee of exhaustive retrieval. Search-engine indexing is incomplete; some local portals block automated retrieval, use dynamic JavaScript, require CAPTCHA, or publish scanned/image-only PDFs. Scanned PDFs need OCR, and municipal/fire-district portal inventories require ongoing validation. The scanner reports what it can retrieve; it must not imply a jurisdiction is clear merely because search returned no result. Direct portal integrations, OCR, and source-health monitoring are the next coverage upgrades.
 
-## Public repository warning
-This repository and dashboard are public. Do not add confidential customer information, personal data, credentials, internal BRINC material or non-public sales notes.
+## Dashboard data
+The automated research feed is repository-backed and shared through GitHub Pages. Manual account edits remain browser-local in localStorage; export JSON backups regularly. Do not place confidential customer data, personal information, credentials or non-public company information in this public repository.
