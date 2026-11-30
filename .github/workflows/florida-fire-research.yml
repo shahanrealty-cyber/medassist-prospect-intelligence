@@ -1,0 +1,35 @@
+name: Florida Fire DFR Research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 13 * * 1'
+permissions:
+  contents: write
+concurrency:
+  group: florida-fire-research
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install research dependencies
+        run: pip install requests beautifulsoup4
+      - name: Scan Florida fire-service public web records
+        run: python research/scan_florida_fire.py
+      - name: Publish research feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/research-findings.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Florida fire DFR research findings"
+            git push
+          else
+            echo "No research-feed changes to publish"
+          fi
