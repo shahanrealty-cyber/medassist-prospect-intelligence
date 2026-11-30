@@ -1,6 +1,12 @@
 name: Florida Fire DFR Research
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'research/**'
+      - 'data/florida-jurisdictions.json'
+      - '.github/workflows/florida-fire-research.yml'
   schedule:
     - cron: '0 13 * * 1'
 permissions:
