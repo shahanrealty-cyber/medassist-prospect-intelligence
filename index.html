@@ -45,7 +45,13 @@ footer{text-align:center;color:#758197;font-size:11px;padding:10px}
 <div class="wide"><label>Source URL</label><input id="source" type="url" placeholder="https://..."></div><div class="wide"><label>Notes</label><textarea id="notes"></textarea></div>
 </div><div class="actions"><button type="submit">Save account</button><button type="button" class="danger" id="deleteBtn">Delete account</button></div></form></section>
 <section class="panel"><div class="sectionhead"><h2>Fire account pipeline</h2><span class="muted">Select Edit to update an account</span></div><div class="tablewrap"><table class="table"><thead><tr><th>Priority</th><th>Agency</th><th>County</th><th>Program status</th><th>Evidence / buying signal</th><th>Vendor</th><th>Contact / next action</th><th>Source</th><th></th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty hidden">No accounts match your filters.</div></div></section>
-<footer>BRINC Florida Fire Intelligence • Local-first prospecting workspace • Browser edits are saved locally. Export JSON backups regularly. Public sources only; validate before outreach.</footer>
+
+<section class="panel" id="researchPanel">
+  <div class="sectionhead"><h2>Automated research feed</h2><span class="muted" id="researchMeta">Loading published findings…</span></div>
+  <div class="notice" style="margin-bottom:12px"><b>Urgent review:</b> Explicit fire-agency DFR mentions are highlighted. Search results are discovery leads, not verified procurement evidence. Open the source and confirm the primary public record before treating it as a qualified opportunity.</div>
+  <div class="tablewrap"><table class="table"><thead><tr><th>Priority</th><th>Finding</th><th>Signal</th><th>Evidence excerpt</th><th>Source</th><th>Search query</th></tr></thead><tbody id="researchRows"><tr><td colspan="6">Waiting for the first scan.</td></tr></tbody></table></div>
+</section>
+\n<footer>BRINC Florida Fire Intelligence • Local-first prospecting workspace • Browser edits are saved locally. Export JSON backups regularly. Public sources only; validate before outreach.</footer>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -87,5 +93,27 @@ $('exportBtn').onclick=()=>download('brinc-florida-fire-backup.json',JSON.string
 $('csvBtn').onclick=()=>{const cols=['agency','county','priority','status','confidence','vendor','contact','email','phone','signal','angle','next','source','verifiedDate','notes'];const csv=[cols.join(','),...data.map(x=>cols.map(k=>'"'+String(x[k]||'').replace(/"/g,'""')+'"').join(','))].join('\n');download('brinc-florida-fire-prospects.csv',csv,'text/csv')};
 $('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!Array.isArray(parsed))throw Error('Expected a JSON array');data=parsed;save()}catch(err){alert('Import failed: '+err.message)}e.target.value=''};
 function download(name,content,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-initFilters();render();
+
+async function loadResearchFeed(){
+  const meta=$('researchMeta'),body=$('researchRows');
+  try{
+    const response=await fetch('./data/research-findings.json?ts='+Date.now(),{cache:'no-store'});
+    if(!response.ok)throw new Error('Research feed unavailable ('+response.status+')');
+    const feed=await response.json();
+    const findings=Array.isArray(feed.findings)?feed.findings:[];
+    const date=feed.generated_at?new Date(feed.generated_at).toLocaleString():'Not run yet';
+    meta.textContent=(feed.scan_status||'Unknown')+' • Last scan: '+date+' • '+(feed.new_findings_count||0)+' new leads';
+    if(!findings.length){body.innerHTML='<tr><td colspan="6" class="empty">No findings published yet. The first scheduled scan runs Monday morning. You can also run it manually from the repository Actions tab.</td></tr>';return}
+    body.innerHTML=findings.slice(0,100).map(x=>{
+      const urgent=x.urgency==='URGENT REVIEW';
+      return '<tr><td><span class="pill '+(urgent?'planned':'signal')+'">'+esc(x.urgency||'REVIEW')+'</span><div class="sub">'+esc(x.confidence||'')+'</div></td>'+
+      '<td><div class="agency">'+esc(x.agency_hint||x.title||'Research lead')+'</div><div class="sub">'+esc(x.title||'')+'</div></td>'+
+      '<td>'+esc(x.signal_type||'')+'<div class="sub">'+esc(x.pipeline_stage||'')+'</div></td>'+
+      '<td>'+esc(x.evidence_excerpt||'No excerpt returned')+'</td>'+
+      '<td><a class="link" href="'+esc(x.source_url||'#')+'" target="_blank" rel="noopener">Open source</a></td>'+
+      '<td>'+esc(x.search_query||'')+'</td></tr>';
+    }).join('');
+  }catch(err){meta.textContent='Could not load automated feed';body.innerHTML='<tr><td colspan="6">'+esc(err.message)+'</td></tr>'}
+}
+\ninitFilters();render();loadResearchFeed();
 </script></body></html>
