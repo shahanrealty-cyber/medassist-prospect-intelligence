@@ -115,5 +115,6 @@ async function loadResearchFeed(){
     }).join('');
   }catch(err){meta.textContent='Could not load automated feed';body.innerHTML='<tr><td colspan="6">'+esc(err.message)+'</td></tr>'}
 }
-\ninitFilters();render();loadResearchFeed();
+
+initFilters();render();loadResearchFeed();
 </script></body></html>
