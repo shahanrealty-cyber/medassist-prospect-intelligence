@@ -88,6 +88,13 @@ let data=Array.isArray(stored)?stored:seed;
 if(Array.isArray(stored)){
   const known=new Set(data.map(x=>x.id));
   seed.forEach(x=>{if(!known.has(x.id))data.push(x)});
+  // One-time evidence correction for an existing St. Cloud lead, which now has a city-published fire-use DFR example.
+  if(!localStorage.getItem('brincFireIntelMigration20261209')){
+    const current=data.find(x=>x.id==='st-cloud-fire');
+    const updated=seed.find(x=>x.id==='st-cloud-fire');
+    if(current&&updated)Object.assign(current,updated);
+    localStorage.setItem('brincFireIntelMigration20261209','1');
+  }
 }
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render();renderSpecialtyTables()}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
