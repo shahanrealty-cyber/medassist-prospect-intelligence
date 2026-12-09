@@ -231,10 +231,14 @@ const seed=[
 {"id":"fl-duval-county-jacksonville-fire-and-rescue","agency":"Duval County Jacksonville Fire and Rescue","county":"Duval","priority":"B","status":"Research needed","confidence":"Statewide agency-universe seed; operational and program details not yet researched","vendor":"Not researched","contact":"Fire Chief; Operations; UAS / training lead","signal":"Included in statewide fire-service prospect universe. UAS, DFR, Motorola products, grant activity and current procurement status have not yet been verified.","angle":"Qualify existing UAS capability, DFR interest, Motorola CAD/radio/911 footprint, grant eligibility and procurement timing.","next":"Research official department pages, budgets, council/commission agendas, grant records and procurement notices.","source":"https://www.firejobs.com/fire-departments/florida","sourceType":"Statewide directory cross-check; primary agency verification pending","verifiedDate":"2026-12-09","notes":"Discovery seed only. Not evidence of no UAS/DFR program. Confirm agency identity, service area and current operational structure before outreach.","uasStatus":"Unknown / not verified","dfrStatus":"Unknown / not verified","motorolaStatus":"Unknown / not verified","motorolaProducts":"","grantStatus":"","grantProgram":"","grantRequested":"","grantAwarded":"","localMatch":"","grantDeadline":""}
 ];
 const stored=JSON.parse(localStorage.getItem(KEY)||'null');
-let data=Array.isArray(stored)?stored:seed;
+// Collapse duplicate agency names introduced by overlapping directories and historical seed records.
+function agencyKey(x){return String(x.agency||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim().replace(/\bdepartment\b/g,'').replace(/\bfire rescue\b/g,'fire rescue').replace(/\s+/g,' ')}
+function dedupeAgencies(rows){const out=[],seen=new Set();for(const x of rows){const k=agencyKey(x);if(!k||seen.has(k))continue;seen.add(k);out.push(x)}return out}
+let data=Array.isArray(stored)?dedupeAgencies(stored):dedupeAgencies(seed);
 if(Array.isArray(stored)){
-  const known=new Set(data.map(x=>x.id));
-  seed.forEach(x=>{if(!known.has(x.id))data.push(x)});
+  const knownIds=new Set(data.map(x=>x.id));
+  const knownNames=new Set(data.map(agencyKey));
+  seed.forEach(x=>{if(!knownIds.has(x.id)&&!knownNames.has(agencyKey(x))){data.push(x);knownIds.add(x.id);knownNames.add(agencyKey(x))}});
   // One-time evidence correction for an existing St. Cloud lead, which now has a city-published fire-use DFR example.
   if(!localStorage.getItem('brincFireIntelMigration20261209')){
     const current=data.find(x=>x.id==='st-cloud-fire');
