@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T04:24:00.273644+00:00",
+  "generated_at": "2026-12-15T12:07:09.618773+00:00",
   "scan_status": "completed_with_pdf_extraction",
   "search_provider": "DuckDuckGo HTML + direct HTML/PDF retrieval",
   "jurisdictions_targeted": [
@@ -74,9 +74,141 @@
   "jurisdiction_count": 67,
   "queries_run": 283,
   "new_findings_count": 4,
-  "pdfs_examined": 1,
+  "pdfs_examined": 2,
   "coverage_note": "County-by-county search across all 67 counties plus statewide queries, municipal and fire-district query patterns, and extraction of linked PDFs. Search-engine indexing is incomplete; this does not guarantee every local portal or unindexed document was searched. Verify primary source evidence and agency participation.",
   "findings": [
+    {
+      "id": "66f507534b6e3571",
+      "agency_hint": "Confirm exact fire agency in source",
+      "county_hint": "",
+      "title": "Remote drones could beat first responders to emergencies under Jupiter ...",
+      "meeting_date": "",
+      "document_dates_detected": [
+        "December 1, 2026",
+        "December 2, 2026"
+      ],
+      "signal_type": "Fire-service drone / UAS reference",
+      "pipeline_stage": "Exploring / contextual signal",
+      "urgency": "RESEARCH LEAD",
+      "confidence": "Primary-source text extracted; agency and context require human verification",
+      "source_url": "https://cbs12.com/news/local/remote-drones-could-beat-first-responders-to-emergencies-under-jupiters-17m-plan",
+      "parent_page_url": "https://cbs12.com/news/local/remote-drones-could-beat-first-responders-to-emergencies-under-jupiters-17m-plan",
+      "evidence_excerpt": "Remote drones could beat first responders to emergencies under Jupiter ... Remote drones could beat first responders to emergencies under Jupiter's $1.7M plan Please ensure Javascript is enabled for purposes of website accessibility Skip to main content Close Download the App Get your news faster with our mobile experience Install Now 68 ° Sat 77 ° Sun 81 ° Search Search User Icon Watch Remote drones could beat first responders to emergencies under Jupiter's $1.7M plan by Grace Bellinghausen Tue, December 1, 2026 at 1:05 PM Updated Wed, December 2, 2026 at 7:35 AM 4 VIEW ALL PHOTOS Drones could soon beat cops and firefighters to emergencies in Jupiter as town leaders prepare to vote Tuesday on a $1.7 mi",
+      "search_query": "Florida county fire rescue Skydio drone purchase",
+      "fire_agency_explicit": true,
+      "police_only_excluded": false,
+      "vendor_mentions": [
+        "Skydio",
+        "Axon"
+      ],
+      "funding_mentions": [
+        "$1",
+        "7 million",
+        "$1,736,853",
+        "$1,602,558",
+        "$106,575",
+        "$150,000",
+        "$271,413",
+        "$7,374"
+      ],
+      "pdf_extracted": false,
+      "pdf_page_count": 0,
+      "pdf_pages_with_evidence": [],
+      "evidence_text_length": 4702,
+      "sales_guidance": "Verify named fire agency, agenda item, meeting date, exact decision and whether this is DFR versus conventional UAS. Identify the fire-side budget owner before outreach."
+    },
+    {
+      "id": "f8013485b5ee6b28",
+      "agency_hint": "Confirm exact fire agency in source",
+      "county_hint": "",
+      "title": "View PDF",
+      "meeting_date": "",
+      "document_dates_detected": [
+        "November 5, 2026",
+        "October 20, 2026"
+      ],
+      "signal_type": "Fire-service drone / UAS reference",
+      "pipeline_stage": "Exploring / contextual signal",
+      "urgency": "RESEARCH LEAD",
+      "confidence": "Primary-source text extracted; agency and context require human verification",
+      "source_url": "https://cbs12.com/resources/pdf/df5d9636-206b-4f55-b5ad-ca1b62a10abe-2174.pdf",
+      "parent_page_url": "https://cbs12.com/news/local/remote-drones-could-beat-first-responders-to-emergencies-under-jupiters-17m-plan",
+      "evidence_excerpt": "View PDF Town Council Minutes Page 4 \n November 5, 2026 \n \nMayor Kuretski asked if a drone would be stationed at the Police Department. Chief \nHennessy stated that this was one of the options being considered. \nMayor Kuretski discussed his experience regarding the recent gas line leak incident \nand praised JPD for their prompt response and traffic control efforts. Vice-Mayor \nChoy also recognized JPD for their efforts regarding the traffic diversions that helped \nkeep motorists moving during the gas line leak. \n \nTown Manager Mr. Frank Kitzerow emphasized the benefits of drone technology in \ncoordinating Police and Fire Department responses. He explained that the video \nfeed provided real time traffic monitoring during the gas leak incident allowing Staff \nto adjust traffic contr",
+      "search_query": "Florida county fire rescue Skydio drone purchase",
+      "fire_agency_explicit": true,
+      "police_only_excluded": false,
+      "vendor_mentions": [],
+      "funding_mentions": [],
+      "pdf_extracted": true,
+      "pdf_page_count": 401,
+      "pdf_pages_with_evidence": [
+        2,
+        6,
+        7,
+        17
+      ],
+      "evidence_text_length": 2925,
+      "sales_guidance": "Verify named fire agency, agenda item, meeting date, exact decision and whether this is DFR versus conventional UAS. Identify the fire-side budget owner before outreach.",
+      "pdf_page_evidence": 7
+    },
+    {
+      "id": "fed09971113b497d",
+      "agency_hint": "Confirm exact fire agency in source",
+      "county_hint": "",
+      "title": "Part 107, COAs & Waivers for Public Safety Drones (2026)",
+      "meeting_date": "",
+      "document_dates_detected": [
+        "July 10, 2026"
+      ],
+      "signal_type": "DFR / first-response drone reference",
+      "pipeline_stage": "Early discussion",
+      "urgency": "URGENT REVIEW",
+      "confidence": "Primary-source text extracted; agency and context require human verification",
+      "source_url": "https://ledrones.org/waivers-coas-and-part-107/",
+      "parent_page_url": "https://ledrones.org/waivers-coas-and-part-107/",
+      "evidence_excerpt": "Part 107, COAs & Waivers for Public Safety Drones (2026) Part 107, COAs & Waivers for Public Safety Drones (2026) Skip to content Need Help? Call 1 (800) 918-9128 INDUSTRIES DRONES PUBLIC SAFETY FIRE RESCUE INFO About LE Drones | Public Safety & Enterprise UAS Specialists Contact FAQs Government Drone Sales and Procurement Support How to Order Pre-Flight Checklist My Account Waivers, COA’s and Part 107 Public Safety UAS Resources for Drone Pilots and Agencies Subscribe to LE Drones News QUOTE Search for: 0 Cart No products in the cart. Return to shop Regulatory Guide · Public Safety · Updated November 2026 Waivers, COAs, and Part 107: The FAA Guide for Public Safety Drone Programs Police, fire, EMS, and emergency management agencies can f",
+      "search_query": "Florida fire department FAA waiver drone response",
+      "fire_agency_explicit": true,
+      "police_only_excluded": false,
+      "vendor_mentions": [
+        "DJI"
+      ],
+      "funding_mentions": [],
+      "pdf_extracted": false,
+      "pdf_page_count": 0,
+      "pdf_pages_with_evidence": [],
+      "evidence_text_length": 15178,
+      "sales_guidance": "Verify named fire agency, agenda item, meeting date, exact decision and whether this is DFR versus conventional UAS. Identify the fire-side budget owner before outreach."
+    },
+    {
+      "id": "171c1bd9630cb0df",
+      "agency_hint": "Confirm exact fire agency in source",
+      "county_hint": "",
+      "title": "checklist for public safety use of actively tethered UAS",
+      "meeting_date": "",
+      "document_dates_detected": [],
+      "signal_type": "Fire-service drone / UAS reference",
+      "pipeline_stage": "Exploring / contextual signal",
+      "urgency": "RESEARCH LEAD",
+      "confidence": "Primary-source text extracted; agency and context require human verification",
+      "source_url": "https://www.faa.gov/uas/public_safety_gov/public_safety_toolkit/Checklist-for-Public-Safety-Use-of-Actively-Tethered-UAS-49-USC-44806-August-2024.pdf",
+      "parent_page_url": "https://ledrones.org/waivers-coas-and-part-107/",
+      "evidence_excerpt": "checklist for public safety use of actively tethered UAS Checklist for Tethered Public Safety 49 USC § 44806 Operations \n(Public Safety Use of Actively Tethered UAS – Section 926 of the FAA’s 2024 Reauthorization Act) \n The organization qualifies as a public safety organization as defined in 49 USC § 44806(e). “‘Public safety \norganization’ means an entity that primarily engages in activities related to the safety and well-being of the \ngeneral public, including law enforcement, fire departments, emergency medical services, and other \norganizations that protect and serve the public in matters of safety and security.” \n \n The UAS is registered with the FAA and legibly marked with the registration number on the outside. All \ndrones flown by publi",
+      "search_query": "Florida fire department FAA waiver drone response",
+      "fire_agency_explicit": true,
+      "police_only_excluded": false,
+      "vendor_mentions": [],
+      "funding_mentions": [],
+      "pdf_extracted": true,
+      "pdf_page_count": 2,
+      "pdf_pages_with_evidence": [
+        1,
+        2
+      ],
+      "evidence_text_length": 3286,
+      "sales_guidance": "Verify named fire agency, agenda item, meeting date, exact decision and whether this is DFR versus conventional UAS. Identify the fire-side budget owner before outreach.",
+      "pdf_page_evidence": 1
+    },
     {
       "id": "40b89c92433de612",
       "agency_hint": "Confirm exact fire agency in source",
@@ -495,35 +627,6 @@
       "pdf_pages_with_evidence": [],
       "evidence_text_length": 30129,
       "sales_guidance": "Verify named fire agency, agenda item, meeting date, exact decision and whether this is DFR versus conventional UAS. Identify the fire-side budget owner before outreach."
-    },
-    {
-      "id": "171c1bd9630cb0df",
-      "agency_hint": "Confirm exact fire agency in source",
-      "county_hint": "",
-      "title": "checklist for tethered public safety operations",
-      "meeting_date": "",
-      "document_dates_detected": [],
-      "signal_type": "Fire-service drone / UAS reference",
-      "pipeline_stage": "Exploring / contextual signal",
-      "urgency": "RESEARCH LEAD",
-      "confidence": "Primary-source text extracted; agency and context require human verification",
-      "source_url": "https://www.faa.gov/uas/public_safety_gov/public_safety_toolkit/Checklist-for-Public-Safety-Use-of-Actively-Tethered-UAS-49-USC-44806-August-2024.pdf",
-      "parent_page_url": "https://dronebundle.com/blog/drones-for-first-responders",
-      "evidence_excerpt": "checklist for tethered public safety operations Checklist for Tethered Public Safety 49 USC § 44806 Operations \n(Public Safety Use of Actively Tethered UAS – Section 926 of the FAA’s 2024 Reauthorization Act) \n The organization qualifies as a public safety organization as defined in 49 USC § 44806(e). “‘Public safety \norganization’ means an entity that primarily engages in activities related to the safety and well-being of the \ngeneral public, including law enforcement, fire departments, emergency medical services, and other \norganizations that protect and serve the public in matters of safety and security.” \n \n The UAS is registered with the FAA and legibly marked with the registration number on the outside. All \ndrones flown by public safety, irrespective of weight, must be registered with the FAA. Registration can be \ndone at https://www.",
-      "search_query": "Florida fire department FAA waiver drone response",
-      "fire_agency_explicit": true,
-      "police_only_excluded": false,
-      "vendor_mentions": [],
-      "funding_mentions": [],
-      "pdf_extracted": true,
-      "pdf_page_count": 2,
-      "pdf_pages_with_evidence": [
-        1,
-        2
-      ],
-      "evidence_text_length": 3286,
-      "sales_guidance": "Verify named fire agency, agenda item, meeting date, exact decision and whether this is DFR versus conventional UAS. Identify the fire-side budget owner before outreach.",
-      "pdf_page_evidence": 1
     }
   ]
 }
