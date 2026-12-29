@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T12:07:09.618773+00:00",
+  "generated_at": "2026-12-29T00:46:55.537904+00:00",
   "scan_status": "completed_with_pdf_extraction",
   "search_provider": "DuckDuckGo HTML + direct HTML/PDF retrieval",
   "jurisdictions_targeted": [
@@ -73,8 +73,8 @@
   ],
   "jurisdiction_count": 67,
   "queries_run": 283,
-  "new_findings_count": 4,
-  "pdfs_examined": 2,
+  "new_findings_count": 0,
+  "pdfs_examined": 0,
   "coverage_note": "County-by-county search across all 67 counties plus statewide queries, municipal and fire-district query patterns, and extraction of linked PDFs. Search-engine indexing is incomplete; this does not guarantee every local portal or unindexed document was searched. Verify primary source evidence and agency participation.",
   "findings": [
     {
